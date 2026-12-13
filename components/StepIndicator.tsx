@@ -13,9 +13,17 @@ const STEPS: { step: 1 | 2 | 3; label: string }[] = [
   { step: 3, label: 'Clinical Brief' },
 ];
 
-export function StepIndicator({ currentStep, canGoToStep2, canGoToStep3, onSelectStep }: StepIndicatorProps) {
+export function StepIndicator({
+  currentStep,
+  canGoToStep2,
+  canGoToStep3,
+  onSelectStep,
+}: StepIndicatorProps) {
   return (
-    <nav aria-label="Steps" className="no-print flex items-center gap-1">
+    <nav
+      aria-label="Steps"
+      className="no-print flex w-full max-w-full flex-wrap items-center gap-1.5 sm:w-auto sm:flex-nowrap sm:gap-1"
+    >
       {STEPS.map((item) => {
         const isActive = currentStep === item.step;
         const isClickable =
@@ -28,7 +36,7 @@ export function StepIndicator({ currentStep, canGoToStep2, canGoToStep3, onSelec
             type="button"
             disabled={!isClickable}
             onClick={() => isClickable && onSelectStep(item.step)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:px-4 sm:text-sm ${
               isActive
                 ? 'bg-[#1f3d2c] text-white shadow-sm'
                 : isClickable

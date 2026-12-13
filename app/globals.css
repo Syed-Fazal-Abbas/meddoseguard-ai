@@ -17,14 +17,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html,
 body {
   background: var(--bg-canvas);
   color: #1a2318;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 @media print {
   @page { margin: 12mm; size: auto; }
-  body { background: #fff !important; color: #111 !important; }
+  html,
+  body { background: #fff !important; color: #111 !important; overflow: visible !important; }
   .no-print { display: none !important; }
   .print-area { box-shadow: none !important; border: none !important; }
 }

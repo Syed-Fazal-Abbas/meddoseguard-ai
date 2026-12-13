@@ -305,10 +305,10 @@ export function MedDoseGuardApp() {
     brief ?? buildFallbackBrief(patientName, intake, focusArea, evaluation);
 
   return (
-    <div className="min-h-screen bg-[#cdd6cf] p-2 sm:p-4 lg:p-6 text-[#1a2318]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#cdd6cf] p-2 sm:p-4 lg:p-6 text-[#1a2318]">
       <style jsx global>{`
         .custom-h-scroll::-webkit-scrollbar {
-          height: 12px;
+          height: 10px;
         }
         .custom-h-scroll::-webkit-scrollbar-track {
           background: #dfe7e1;
@@ -324,10 +324,10 @@ export function MedDoseGuardApp() {
         }
       `}</style>
 
-      <div className="custom-h-scroll mx-auto max-w-[1440px] overflow-x-auto rounded-[28px] border border-white/80 bg-[#d6ddd8] shadow-[0_32px_80px_-20px_rgba(20,40,25,0.22)]">
-        <div className="flex min-w-[1060px]">
-          {/* LEFT MEDICAL DASHBOARD SIDEBAR */}
-          <aside className="no-print flex w-64 shrink-0 flex-col justify-between border-r border-[#c3cfc6] bg-[#edf2ee] p-5">
+      <div className="mx-auto w-full max-w-[1440px] overflow-x-clip rounded-2xl sm:rounded-[28px] border border-white/80 bg-[#d6ddd8] shadow-[0_24px_60px_-20px_rgba(20,40,25,0.22)]">
+        <div className="flex w-full max-w-full flex-col lg:flex-row">
+          {/* DESKTOP LEFT MEDICAL DASHBOARD SIDEBAR */}
+          <aside className="no-print hidden w-64 shrink-0 flex-col justify-between border-r border-[#c3cfc6] bg-[#edf2ee] p-5 lg:flex">
             <div className="space-y-6">
               <div className="flex items-center gap-2.5 px-1">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1f3d2c] text-[#c8e6a8] shadow-xs">
@@ -420,26 +420,35 @@ export function MedDoseGuardApp() {
           </aside>
 
           {/* MAIN CONTENT AREA */}
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex w-full min-w-0 flex-1 flex-col">
             {/* TOP BAR */}
-            <header className="no-print relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#c5d0c8] bg-[#e6ede8] px-5 py-3.5">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-1.5 text-xs text-[#4a5a4e] shadow-2xs">
-                  <Search className="h-3.5 w-3.5 text-[#5b6e61]" />
+            <header className="no-print relative z-20 flex w-full flex-wrap items-center justify-between gap-2.5 border-b border-[#c5d0c8] bg-[#e6ede8] px-3.5 py-3 sm:px-5 sm:py-3.5">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:gap-3">
+                <div className="flex items-center gap-1.5 lg:hidden">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1f3d2c] text-[#c8e6a8]">
+                    <ShieldPlus className="h-4 w-4" />
+                  </div>
+                  <span className="text-xs font-bold tracking-tight text-[#1a2318]">
+                    MedDoseGuard<span className="text-[#3d6b4f]"> AI</span>
+                  </span>
+                </div>
+
+                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3 py-1.5 text-xs text-[#4a5a4e] shadow-2xs sm:max-w-[240px] sm:flex-initial">
+                  <Search className="h-3.5 w-3.5 shrink-0 text-[#5b6e61]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search view or filter..."
-                    className="w-36 bg-transparent text-xs text-[#1a2318] outline-none sm:w-52"
+                    className="w-full min-w-0 bg-transparent text-xs text-[#1a2318] outline-none"
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5 rounded-full bg-[#d3ded6] p-1 text-xs font-semibold lg:hidden">
+                <div className="flex w-full items-center justify-between gap-1 rounded-full bg-[#d3ded6] p-1 text-xs font-semibold sm:w-auto sm:justify-start lg:hidden">
                   <button
                     type="button"
                     onClick={() => goToStep(1)}
-                    className={`rounded-full px-3 py-1 ${
+                    className={`flex-1 rounded-full px-3 py-1.5 text-center sm:flex-initial ${
                       step === 1 ? 'bg-[#1f3d2c] text-[#c8e6a8]' : 'text-[#344239]'
                     }`}
                   >
@@ -448,7 +457,7 @@ export function MedDoseGuardApp() {
                   <button
                     type="button"
                     onClick={() => goToStep(2)}
-                    className={`rounded-full px-3 py-1 ${
+                    className={`flex-1 rounded-full px-3 py-1.5 text-center sm:flex-initial ${
                       step === 2 ? 'bg-[#1f3d2c] text-[#c8e6a8]' : 'text-[#344239]'
                     }`}
                   >
@@ -457,7 +466,7 @@ export function MedDoseGuardApp() {
                   <button
                     type="button"
                     onClick={() => goToStep(3)}
-                    className={`rounded-full px-3 py-1 ${
+                    className={`flex-1 rounded-full px-3 py-1.5 text-center sm:flex-initial ${
                       step === 3 ? 'bg-[#1f3d2c] text-[#c8e6a8]' : 'text-[#344239]'
                     }`}
                   >
@@ -466,11 +475,11 @@ export function MedDoseGuardApp() {
                 </div>
               </div>
 
-              <div className="relative flex items-center gap-2.5">
+              <div className="relative flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#344239] transition hover:bg-white"
+                  className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#344239] transition hover:bg-white"
                   title="Reset"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -479,7 +488,7 @@ export function MedDoseGuardApp() {
                 <button
                   type="button"
                   onClick={() => setShowNotifications((prev) => !prev)}
-                  className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#344239] transition hover:bg-white"
+                  className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#344239] transition hover:bg-white"
                   title="Safety Alerts & Notifications"
                 >
                   <Bell className="h-4 w-4" />
@@ -489,7 +498,7 @@ export function MedDoseGuardApp() {
                 </button>
 
                 {showNotifications && (
-                  <div className="absolute top-12 right-0 z-50 w-80 rounded-2xl border border-[#c8d4cb] bg-white p-4 shadow-xl">
+                  <div className="absolute top-11 right-0 z-50 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-[#c8d4cb] bg-white p-4 shadow-xl">
                     <div className="flex items-center justify-between border-b border-[#edf2ee] pb-2">
                       <div>
                         <p className="text-xs font-bold text-[#1a2318]">Regimen Safety Alerts</p>
@@ -548,9 +557,9 @@ export function MedDoseGuardApp() {
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-1.5">
-                  <UserCheck className="h-4 w-4 text-[#1f3d2c]" />
-                  <span className="text-xs font-semibold text-[#1a2318]">
+                <div className="flex max-w-[145px] sm:max-w-none items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-2.5 py-1.5 sm:px-3.5">
+                  <UserCheck className="h-4 w-4 shrink-0 text-[#1f3d2c]" />
+                  <span className="truncate text-xs font-semibold text-[#1a2318]">
                     {patientName}
                     {patientGender ? ` • ${patientGender}` : ''}
                   </span>
@@ -558,8 +567,29 @@ export function MedDoseGuardApp() {
               </div>
             </header>
 
+            {/* MOBILE SAMPLE REGIMENS STRIP */}
+            <div className="no-print flex items-center gap-2 overflow-x-auto border-b border-[#c5d0c8] bg-[#edf2ee]/90 px-3.5 py-2 lg:hidden">
+              <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-[#5a6b60]">
+                Presets:
+              </span>
+              {CLINICAL_PRESETS.slice(0, 3).map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => handleApplyPreset(preset.id)}
+                  className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-medium transition ${
+                    activePresetId === preset.id
+                      ? 'border-[#1f3d2c] bg-[#1f3d2c] text-[#c8e6a8] font-semibold'
+                      : 'border-[#c8d4cb] bg-white/85 text-[#344239]'
+                  }`}
+                >
+                  {preset.title}
+                </button>
+              ))}
+            </div>
+
             {/* WORKSPACE BODY */}
-            <main className="flex-1 p-4 sm:p-6">
+            <main className="w-full min-w-0 flex-1 p-3 sm:p-6">
               {step === 1 && (
                 <GuidedPatientFlow
                   onCompleteIntake={handleGuidedComplete}
@@ -591,7 +621,7 @@ export function MedDoseGuardApp() {
                 />
               )}
 
-              <p className="no-print mt-5 rounded-2xl border border-white/75 bg-white/55 px-4 py-3 text-[11px] leading-relaxed text-[#4a5a4e]">
+              <p className="no-print mt-5 rounded-2xl border border-white/75 bg-white/55 px-3.5 py-3 text-[11px] leading-relaxed text-[#4a5a4e] sm:px-4">
                 {CLINICAL_DISCLAIMER}
               </p>
             </main>

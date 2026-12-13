@@ -24,18 +24,26 @@ export default function BodyDashboard3D({
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 420;
-    const height = container.clientHeight || 560;
+    const getSize = () => {
+      const w = Math.max(container.clientWidth || 300, 220);
+      const h = Math.max(container.clientHeight || 340, 240);
+      return { w, h };
+    };
+
+    const { w: initialW, h: initialH } = getSize();
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 4.4);
+    const camera = new THREE.PerspectiveCamera(38, initialW / initialH, 0.1, 100);
+    camera.position.set(0, 0.15, 4.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(initialW, initialH);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
@@ -112,13 +120,14 @@ export default function BodyDashboard3D({
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 420;
-      const h = container.clientHeight || 560;
+      const { w, h } = getSize();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
 
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
     window.addEventListener("resize", handleResize);
 
     let frameId = 0;
@@ -131,6 +140,7 @@ export default function BodyDashboard3D({
 
     return () => {
       cancelAnimationFrame(frameId);
+      resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
       controls.dispose();
       renderer.dispose();
@@ -138,24 +148,27 @@ export default function BodyDashboard3D({
   }, [modelUrl]);
 
   return (
-    <div className="relative w-full h-full min-h-[460px] flex flex-col items-center justify-center select-none">
-      <div ref={containerRef} className="w-full h-[520px]" />
+    <div className="relative flex w-full max-w-full flex-col items-center justify-center select-none overflow-hidden">
+      <div
+        ref={containerRef}
+        className="w-full max-w-full h-[340px] sm:h-[460px] lg:h-[520px]"
+      />
 
-      <div className="mt-2 px-4 py-1.5 rounded-full border border-cyan-400/30 bg-slate-900/70 text-[11px] text-slate-300 tracking-wide">
+      <div className="mt-2 max-w-full rounded-full border border-cyan-400/30 bg-slate-900/70 px-3 py-1.5 text-center text-[10px] tracking-wide text-slate-300 sm:px-4 sm:text-[11px]">
         Drag to rotate · Scroll to zoom · Pins are illustrative
       </div>
 
       {onSelectOrgan && (
-        <div className="mt-3 flex flex-wrap gap-2 justify-center">
+        <div className="mt-3 flex w-full max-w-full flex-wrap justify-center gap-1.5 sm:gap-2">
           {(["heart", "stomach", "liver", "kidney"] as OrganPinId[]).map((org) => (
             <button
               key={org}
               type="button"
               onClick={() => onSelectOrgan(org)}
-              className={`px-2.5 py-1 rounded-full text-xs capitalize border transition ${
+              className={`rounded-full border px-2.5 py-1 text-xs capitalize transition ${
                 selectedOrgan === org
-                  ? "bg-cyan-500/25 border-cyan-400 text-cyan-200"
-                  : "bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white"
+                  ? "border-cyan-400 bg-cyan-500/25 text-cyan-200"
+                  : "border-slate-700 bg-slate-900/60 text-slate-400 hover:text-white"
               }`}
             >
               {org === "heart" ? "Heart / BP" : org}
