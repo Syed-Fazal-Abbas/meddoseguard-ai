@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #cdd6cf;
+  --bg-shell: #cdd6cf;
+  --surface: #ffffff;
+  --surface-muted: #f3f5f3;
+  --accent-forest: #1f3d2c;
+  --accent-sage: #3d6b4f;
+  --accent-pill: #c8e6a8;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: #1a2318;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg-canvas);
+  color: #1a2318;
+}
+
+@media print {
+  @page { margin: 12mm; size: auto; }
+  body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}
